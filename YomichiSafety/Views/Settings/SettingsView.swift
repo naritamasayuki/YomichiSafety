@@ -1,0 +1,109 @@
+import SwiftUI
+
+/// 設定画面（緊急連絡先・買い切り課金・防犯グッズPR・免責事項）
+struct SettingsView: View {
+    @AppStorage("emergency_contact_phone") private var emergencyPhone = ""
+    @AppStorage("emergency_contact_name") private var emergencyName = ""
+    @Environment(\.openURL) private var openURL
+
+    let storeKit: StoreKitService
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                // 買い切りプロプラン
+                Section {
+                    if storeKit.isProPurchased {
+                        Label(String(localized: "settings_pro_active"), systemImage: "checkmark.seal.fill")
+                            .foregroundStyle(.green)
+                    } else {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(String(localized: "settings_pro_title"))
+                                .font(.headline)
+                            Text(String(localized: "settings_pro_description"))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+
+                            Button {
+                                Task { await storeKit.purchasePro() }
+                            } label: {
+                                HStack {
+                                    Text(String(localized: "settings_pro_buy_button"))
+                                    Spacer()
+                                    if let product = storeKit.proProduct {
+                                        Text(product.displayPrice)
+                                            .bold()
+                                    }
+                                }
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .disabled(storeKit.isPurchasing)
+                        }
+                        .padding(.vertical, 4)
+
+                        Button(String(localized: "settings_pro_restore")) {
+                            Task { await storeKit.restorePurchases() }
+                        }
+                    }
+
+                    if let status = storeKit.statusMessage {
+                        Text(status)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                } header: {
+                    Text(String(localized: "settings_section_plan"))
+                }
+
+                // 緊急連絡先（SMS連携）
+                Section {
+                    TextField(String(localized: "settings_contact_name_placeholder"), text: $emergencyName)
+                    TextField(String(localized: "settings_contact_phone_placeholder"), text: $emergencyPhone)
+                        .keyboardType(.phonePad)
+                } header: {
+                    Text(String(localized: "settings_section_emergency_contact"))
+                } footer: {
+                    Text(String(localized: "settings_contact_footer"))
+                }
+
+                // おすすめ防犯グッズ（Amazonアソシエイト PR表記必須）
+                Section {
+                    ForEach(AffiliateService.RecommendedItem.allCases) { item in
+                        Button {
+                            if let url = AffiliateService.amazonSearchURL(for: item.searchKeyword) {
+                                openURL(url)
+                            }
+                        } label: {
+                            HStack {
+                                Text("PR")
+                                    .font(.caption2.bold())
+                                    .padding(.horizontal, 6)
+                                    .padding(.vertical, 2)
+                                    .background(Color.secondary.opacity(0.2))
+                                    .clipShape(RoundedRectangle(cornerRadius: 4))
+                                Text(item.localizedTitle)
+                                Spacer()
+                                Image(systemName: "arrow.up.right.square")
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                } header: {
+                    Text(String(localized: "settings_section_safety_gear"))
+                } footer: {
+                    Text(String(localized: "settings_pr_disclaimer"))
+                }
+
+                // 免責事項・プライバシー
+                Section {
+                    Text(String(localized: "settings_disclaimer_body"))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                } header: {
+                    Text(String(localized: "settings_section_disclaimer"))
+                }
+            }
+            .navigationTitle(String(localized: "tab_settings"))
+        }
+    }
+}

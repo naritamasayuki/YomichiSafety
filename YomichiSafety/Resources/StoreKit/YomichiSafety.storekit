@@ -1,0 +1,53 @@
+{
+  "identifier" : "A1B2C3D4-E5F6-4789-ABCD-0123456789AB",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "480",
+      "familyShareable" : false,
+      "internalID" : "6738000001",
+      "localizations" : [
+        {
+          "description" : "Unlock unlimited emergency recordings, unlimited route checks, all fake call voices, and ad-free experience.",
+          "displayName" : "Pro Lifetime Unlock",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "緊急録音の時間・件数無制限、ルート診断無制限、全ダミー通話ボイス解放、広告完全非表示。",
+          "displayName" : "買い切りプロプラン",
+          "locale" : "ja"
+        },
+        {
+          "description" : "解锁无限时长与次数紧急录音、无限路线安全评估、全部模拟来电语音及无广告体验。",
+          "displayName" : "专业版永久解锁",
+          "locale" : "zh_Hans"
+        },
+        {
+          "description" : "解鎖無限時長與次數緊急錄音、無限路線安全評估、全部模擬來電語音及無廣告體驗。",
+          "displayName" : "專業版永久解鎖",
+          "locale" : "zh_Hant"
+        }
+      ],
+      "productID" : "com.shirokumacamp.yomichisafety.pro.lifetime",
+      "referenceName" : "Pro Lifetime Unlock",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "ja",
+    "_storefront" : "JPN",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}
