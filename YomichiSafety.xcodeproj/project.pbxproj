@@ -20,6 +20,11 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXFileReference section */
+		700000010000000000000001 /* YomichiSafety.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YomichiSafety.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		700000020000000000000001 /* YomichiSafetyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = YomichiSafetyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
 		300000010000000000000001 /* Exceptions for "YomichiSafety" folder in "YomichiSafety" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
@@ -134,11 +139,6 @@
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
-
-/* Begin PBXFileReference section */
-		700000010000000000000001 /* YomichiSafety.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YomichiSafety.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		700000020000000000000001 /* YomichiSafetyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = YomichiSafetyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-/* End PBXFileReference section */
 
 /* Begin PBXProject section */
 		000000010000000000000001 /* Project object */ = {
@@ -351,6 +351,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = 4KR684T6KV;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = YomichiSafety/Resources/Info.plist;
@@ -377,6 +378,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = 4KR684T6KV;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = YomichiSafety/Resources/Info.plist;
@@ -483,7 +485,6 @@
 			productName = GoogleMobileAds;
 		};
 /* End XCSwiftPackageProductDependency section */
-
 	};
 	rootObject = 000000010000000000000001 /* Project object */;
 }
