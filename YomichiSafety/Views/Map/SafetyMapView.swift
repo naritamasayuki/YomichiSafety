@@ -85,7 +85,7 @@ struct SafetyMapView: View {
                     }
 
                     if !storeKit.isProPurchased {
-                        adBannerPlaceholder
+                        AdBannerView()
                     }
 
                     emergencyActionBar
@@ -284,25 +284,6 @@ struct SafetyMapView: View {
         .padding(12)
         .background(.regularMaterial)
         .clipShape(RoundedRectangle(cornerRadius: 14))
-    }
-
-    private var adBannerPlaceholder: some View {
-        HStack {
-            Text("AD")
-                .font(.caption2.bold())
-                .padding(.horizontal, 6)
-                .padding(.vertical, 2)
-                .background(Color.secondary.opacity(0.2))
-                .clipShape(RoundedRectangle(cornerRadius: 4))
-            Text(String(localized: "map_ad_banner_promo"))
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            Spacer()
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .background(.thinMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 10))
     }
 
     private func refreshNearbySpots() async {

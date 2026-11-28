@@ -6,6 +6,7 @@ struct MainTabView: View {
     @State private var recorder = EmergencyRecorderService()
     @State private var buzzer = SafetyBuzzerService()
     @State private var storeKit = StoreKitService()
+    @State private var adMob = AdMobService()
 
     var body: some View {
         TabView {
@@ -33,6 +34,13 @@ struct MainTabView: View {
                 .tabItem {
                     Label(String(localized: "tab_settings"), systemImage: "gearshape.fill")
                 }
+        }
+        .task {
+            // ユニットテスト実行時はATTダイアログ表示やSDK初期化をスキップ
+            guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else {
+                return
+            }
+            await adMob.configureIfNeeded(isPro: storeKit.isProPurchased)
         }
     }
 }

@@ -57,4 +57,9 @@ final class StoreAndModelTests: XCTestCase {
         XCTAssertEqual(evaluation.rank, .rankB)
         XCTAssertEqual(evaluation.distanceMeters, 650)
     }
+
+    func testAdMobTestUnitIDFormat() {
+        XCTAssertTrue(AdMobService.testBannerAdUnitID.hasPrefix("ca-app-pub-"))
+        XCTAssertFalse(AdMobService.activeBannerAdUnitID.isEmpty)
+    }
 }
