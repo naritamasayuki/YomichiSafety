@@ -5,8 +5,9 @@ DerivedData/
 xcuserdata/
 .DS_Store
 
-# Build / Archives
+# Build / Archives / Local screenshots
 build/
+screenshots/
 *.ipa
 *.dSYM.zip
 *.dSYM
