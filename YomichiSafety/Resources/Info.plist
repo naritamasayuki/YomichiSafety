@@ -21,7 +21,9 @@
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<string>ca-app-pub-4261439423960578~6736057360</string>
+	<key>GADBannerAdUnitID</key>
+	<string>ca-app-pub-4261439423960578/1483730686</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Used for the security flashlight and emergency video recording.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
