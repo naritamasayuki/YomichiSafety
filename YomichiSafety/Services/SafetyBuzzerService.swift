@@ -86,6 +86,7 @@ final class SafetyBuzzerService {
     }
 
     private func toggleTorch() {
+        guard isActive else { return }
         guard let device = AVCaptureDevice.default(for: .video), device.hasTorch else { return }
         do {
             try device.lockForConfiguration()
