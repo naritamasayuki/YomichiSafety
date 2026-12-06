@@ -4,14 +4,14 @@ import SwiftData
 /// 自分のヒヤリハットメモ（非公開・ローカル完結）
 @Model
 final class NearMissMemo {
-    var id: UUID
-    var createdAt: Date
-    var title: String
-    var detail: String
-    var categoryRawValue: String
-    var latitude: Double
-    var longitude: Double
-    var address: String
+    var id: UUID = UUID()
+    var createdAt: Date = Date()
+    var title: String = ""
+    var detail: String = ""
+    var categoryRawValue: String = NearMissCategory.darkStreet.rawValue
+    var latitude: Double = 0.0
+    var longitude: Double = 0.0
+    var address: String = ""
 
     init(
         id: UUID = UUID(),

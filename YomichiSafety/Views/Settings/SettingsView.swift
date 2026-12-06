@@ -1,11 +1,15 @@
 import SwiftUI
+import SwiftData
 
-/// 設定画面（緊急連絡先・買い切り課金・防犯グッズPR・免責事項）
+/// 設定画面（緊急連絡先・買い切り課金・iCloudバックアップ・防犯グッズPR・免責事項）
 struct SettingsView: View {
     @AppStorage("emergency_contact_phone") private var emergencyPhone = ""
     @AppStorage("emergency_contact_name") private var emergencyName = ""
+    @AppStorage(CloudBackupService.backupEnabledKey) private var isICloudBackupEnabled = true
+    @Query(sort: \EvidenceLog.createdAt, order: .reverse) private var evidenceLogs: [EvidenceLog]
     @Environment(\.openURL) private var openURL
 
+    @State private var cloudBackup = CloudBackupService()
     let storeKit: StoreKitService
 
     var body: some View {
@@ -53,6 +57,42 @@ struct SettingsView: View {
                     }
                 } header: {
                     Text(String(localized: "settings_section_plan"))
+                }
+
+                // iCloud 自動バックアップ（Pro限定）
+                Section {
+                    if storeKit.isProPurchased {
+                        Toggle(String(localized: "settings_icloud_toggle"), isOn: $isICloudBackupEnabled)
+
+                        Button {
+                            Task {
+                                await cloudBackup.syncEvidenceFiles(logs: evidenceLogs, isPro: true)
+                            }
+                        } label: {
+                            HStack {
+                                Text(String(localized: "settings_icloud_sync_now"))
+                                Spacer()
+                                if cloudBackup.isSyncing {
+                                    ProgressView()
+                                }
+                            }
+                        }
+                        .disabled(!isICloudBackupEnabled || cloudBackup.isSyncing)
+
+                        if let status = cloudBackup.statusMessage {
+                            Text(status)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    } else {
+                        Label(String(localized: "settings_icloud_pro_locked"), systemImage: "icloud.slash")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                } header: {
+                    Text(String(localized: "settings_section_icloud"))
+                } footer: {
+                    Text(String(localized: "settings_icloud_footer"))
                 }
 
                 // 緊急連絡先（SMS連携）

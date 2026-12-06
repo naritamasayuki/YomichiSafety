@@ -393,6 +393,12 @@ struct SafetyMapView: View {
                 modelContext: modelContext,
                 isPro: storeKit.isProPurchased
             )
+            if CloudBackupService.isBackupActive(isPro: storeKit.isProPurchased) {
+                let backupService = CloudBackupService()
+                Task {
+                    await backupService.syncEvidenceFiles(logs: [log], isPro: true)
+                }
+            }
         } catch {
             AppLogger.storage.error("証拠ログ保存エラー: \(error.localizedDescription)")
         }

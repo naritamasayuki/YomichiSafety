@@ -62,4 +62,18 @@ final class StoreAndModelTests: XCTestCase {
         XCTAssertTrue(AdMobService.testBannerAdUnitID.hasPrefix("ca-app-pub-"))
         XCTAssertFalse(AdMobService.activeBannerAdUnitID.isEmpty)
     }
+
+    @MainActor
+    func testCloudBackupProActivationRule() {
+        let suiteName = "test.cloudbackup.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        defaults.set(true, forKey: CloudBackupService.backupEnabledKey)
+        XCTAssertFalse(CloudBackupService.isBackupActive(isPro: false, defaults: defaults))
+        XCTAssertTrue(CloudBackupService.isBackupActive(isPro: true, defaults: defaults))
+
+        defaults.set(false, forKey: CloudBackupService.backupEnabledKey)
+        XCTAssertFalse(CloudBackupService.isBackupActive(isPro: true, defaults: defaults))
+    }
 }
