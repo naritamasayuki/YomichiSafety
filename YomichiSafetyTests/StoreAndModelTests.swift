@@ -43,6 +43,10 @@ final class StoreAndModelTests: XCTestCase {
         XCTAssertTrue(FakeCallDelayOption.tenSeconds.isProOnly)
         XCTAssertTrue(FakeCallDelayOption.thirtySeconds.isProOnly)
         XCTAssertTrue(FakeCallDelayOption.sixtySeconds.isProOnly)
+
+        for voice in FakeCallVoice.allCases {
+            XCTAssertFalse(voice.localizedScript.isEmpty)
+        }
     }
 
     func testSavedRouteEvaluationModel() {

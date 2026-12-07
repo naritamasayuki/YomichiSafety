@@ -136,7 +136,8 @@ struct SafetyMapView: View {
             .fullScreenCover(isPresented: $showFakeCallModal) {
                 FakeCallView(
                     callerName: selectedFakeCallVoice.localizedCallerName,
-                    audioFileName: selectedFakeCallVoice.baseAudioFileName
+                    audioFileName: selectedFakeCallVoice.baseAudioFileName,
+                    scriptText: selectedFakeCallVoice.localizedScript
                 )
             }
             .fullScreenCover(isPresented: $showVideoRecordingModal) {

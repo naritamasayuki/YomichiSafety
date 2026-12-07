@@ -38,6 +38,15 @@ enum FakeCallVoice: String, CaseIterable, Identifiable {
         case .strongGuard: return String(localized: "fake_call_desc_guard")
         }
     }
+
+    /// どんな会話をするか文字で確認できる台本テキスト
+    var localizedScript: String {
+        switch self {
+        case .brother: return String(localized: "fake_call_script_brother")
+        case .fatherCar: return String(localized: "fake_call_script_father")
+        case .strongGuard: return String(localized: "fake_call_script_guard")
+        }
+    }
 }
 
 /// ダミー電話の着信タイマー選択肢

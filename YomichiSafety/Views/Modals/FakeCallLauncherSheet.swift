@@ -82,6 +82,14 @@ struct FakeCallLauncherSheet: View {
                         .disabled(locked)
                     }
                 }
+
+                Section(String(localized: "fake_call_script_section")) {
+                    Text(selectedVoice.localizedScript)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .lineSpacing(5)
+                        .padding(.vertical, 4)
+                }
             }
             .navigationTitle(String(localized: "action_fake_call"))
             .toolbar {

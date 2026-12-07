@@ -1335,6 +1335,151 @@
         }
       }
     },
+    "fake_call_script_brother": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Hey, where are you now? Did you just leave the station?\"\n[4s pause]\n\"Got it. I'm waiting right in front of the convenience store, so stay on the well-lit street.\"\n[4s pause]\n\"Alright, I'll meet you in two minutes. I'm staying on the line until you get here.\"\n[5s pause]\n\"Just keep walking straight ahead, I can almost see you.\""
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「おう、今どのへん？ 駅出たか？」\n（4秒の間）\n「了解。俺も今コンビニの前まで迎えに来てるから、そのまま明るい道歩いてこいよ。」\n（4秒の間）\n「おう、あと2、3分で合流できるな。着くまで電話繋いだままにしとくわ。」\n（5秒の間）\n「ん？ なんか周り静かだな。そのまま真っすぐ来いよ、もうすぐ見えるから。」"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“喂，你现在到哪了？出站了吗？”\n（停顿4秒）\n“知道了，我现在就在便利店门口等你，顺着明亮的路走过来。”\n（停顿4秒）\n“好，两三分钟就能碰面了，到之前我一直保持通话。”\n（停顿5秒）\n“嗯？周围挺安静啊，就这么直走过来，马上就看到你了。”"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「喂，你現在到哪了？出站了嗎？」\n（停頓4秒）\n「知道了，我現在就在便利商店門口等你，順著明亮的路走過來。」\n（停頓4秒）\n「好，兩三分鐘就能碰面了，到之前我一直保持通話。」\n（停頓5秒）\n「嗯？周圍挺安靜啊，就這樣直走過來，馬上就看到你了。」"
+          }
+        }
+      }
+    },
+    "fake_call_script_father": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Hey, where are you walking right now? I've got the car out to pick you up.\"\n[4s pause]\n\"Got it, right there. I'm at the traffic light, I'll turn that corner in one minute.\"\n[4s pause]\n\"I'll put my hazard lights on by the main road. Stay on the phone with me.\"\n[5s pause]\n\"Alright, I'm almost there.\""
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「もしもし、今どこ歩いてる？ 車出してるから拾ってくぞ。」\n（4秒の間）\n「ああ、そこな。今ちょうど信号待ちだから、あと1分でそっちの角曲がるわ。」\n（4秒の間）\n「ハザード焚いて停めとくから、大通り沿いで待ってろ。電話切らずにそのままでいいぞ。」\n（5秒の間）\n「おう、すぐ着くからな。」"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“喂，你现在走在哪儿？我开车出来接你了。”\n（停顿4秒）\n“哦，那儿啊。我现在刚好在等红灯，一分钟后就拐过去。”\n（停顿4秒）\n“我会打双闪停在大路边，你在路边等着，电话别挂。”\n（停顿5秒）\n“好，马上就到。”"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「喂，你現在走在哪裡？我開車出來接你了。」\n（停頓4秒）\n「喔，那裡啊。我現在剛好在等紅燈，一分鐘後就轉過去。」\n（停頓4秒）\n「我會打雙黃燈停在大路邊，你在路邊等著，電話別掛。」\n（停頓5秒）\n「好，馬上就到。」"
+          }
+        }
+      }
+    },
+    "fake_call_script_guard": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Hey, what's wrong? Is someone following behind you?\"\n[3s pause]\n\"Okay, head straight into the convenience store now. I'm heading right to you, one minute away.\"\n[4s pause]\n\"Can you describe what they're wearing? Keep me on speakerphone.\"\n[4s pause]\n\"You're okay, I'm right around the corner. Keep walking and don't stop.\""
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「おい、どうした？ 後ろに誰かついてきてんのか？」\n（3秒の間）\n「わかった、そのまま走ってコンビニ入れ。俺も今すぐそっち向かってる。あと1分で着くから。」\n（4秒の間）\n「そいつの特徴とか服装、今言えるか？ 電話繋いだままにしとけ、逃げんなよって言っとけ。」\n（4秒の間）\n「大丈夫だ、もうすぐそこだ。そのまま止まらず歩けよ。」"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“喂，怎么了？后面有人跟着你吗？”\n（停顿3秒）\n“知道了，快跑进便利店！我现在立刻过去，一分钟就到。”\n（停顿4秒）\n“能说说那人穿什么衣服、有什么特征吗？保持免提别挂电话！”\n（停顿4秒）\n“没事的，我就在前面了，别停下继续走！”"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「喂，怎麼了？後面有人跟著你嗎？」\n（停頓3秒）\n「知道了，快跑進便利商店！我現在立刻過去，一分鐘就到。」\n（停頓4秒）\n「能說說那人穿什麼衣服、有什麼特徵嗎？保持擴音別掛電話！」\n（停頓4秒）\n「沒事的，我就在前面了，別停下繼續走！」"
+          }
+        }
+      }
+    },
+    "fake_call_script_section": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversation Script"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会話台本（音声の内容）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通话台词内容"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通話台詞內容"
+          }
+        }
+      }
+    },
+    "fake_call_script_toggle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Script"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "台本"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "台词"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "台詞"
+          }
+        }
+      }
+    },
     "fake_call_select_delay": {
       "extractionState": "manual",
       "localizations": {

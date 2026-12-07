@@ -119,9 +119,17 @@ final class FakeCallManager: NSObject, AVAudioPlayerDelegate {
 struct FakeCallView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var manager = FakeCallManager()
+    @State private var showScript = false
 
     let callerName: String
     let audioFileName: String
+    let scriptText: String
+
+    init(callerName: String, audioFileName: String, scriptText: String = "") {
+        self.callerName = callerName
+        self.audioFileName = audioFileName
+        self.scriptText = scriptText
+    }
 
     var body: some View {
         ZStack {
@@ -159,6 +167,21 @@ struct FakeCallView: View {
 
                 Spacer()
 
+                if showScript && !scriptText.isEmpty {
+                    ScrollView {
+                        Text(scriptText)
+                            .font(.footnote)
+                            .foregroundStyle(.white.opacity(0.9))
+                            .lineSpacing(4)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .frame(maxHeight: 160)
+                    .padding(14)
+                    .background(Color.white.opacity(0.1))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .padding(.horizontal, 24)
+                }
+
                 HStack(spacing: 50) {
                     Button {
                         manager.toggleSpeaker()
@@ -174,6 +197,25 @@ struct FakeCallView: View {
                             Text(String(localized: "fake_call_speaker"))
                                 .font(.caption)
                                 .foregroundStyle(.white)
+                        }
+                    }
+
+                    if !scriptText.isEmpty {
+                        Button {
+                            showScript.toggle()
+                        } label: {
+                            VStack(spacing: 8) {
+                                Image(systemName: showScript ? "text.bubble.fill" : "text.bubble")
+                                    .font(.title)
+                                    .frame(width: 72, height: 72)
+                                    .background(showScript ? Color.white : Color.white.opacity(0.15))
+                                    .foregroundStyle(showScript ? .black : .white)
+                                    .clipShape(Circle())
+
+                                Text(String(localized: "fake_call_script_toggle"))
+                                    .font(.caption)
+                                    .foregroundStyle(.white)
+                            }
                         }
                     }
                 }
