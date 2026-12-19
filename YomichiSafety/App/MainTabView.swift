@@ -22,7 +22,7 @@ struct MainTabView: View {
                 Label(String(localized: "tab_map"), systemImage: "map.fill")
             }
 
-            RouteCheckView(storeKit: storeKit)
+            RouteCheckView(storeKit: storeKit, adMob: adMob)
                 .tag(1)
                 .tabItem {
                     Label(String(localized: "tab_route"), systemImage: "figure.walk")

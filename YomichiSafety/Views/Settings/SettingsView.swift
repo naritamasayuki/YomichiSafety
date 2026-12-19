@@ -164,6 +164,14 @@ struct SettingsView: View {
                 } header: {
                     Text(String(localized: "settings_section_disclaimer"))
                 }
+
+                if !storeKit.isProPurchased {
+                    Section {
+                        AdBannerView()
+                            .listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
+                            .listRowBackground(Color.clear)
+                    }
+                }
             }
             .navigationTitle(String(localized: "tab_settings"))
         }

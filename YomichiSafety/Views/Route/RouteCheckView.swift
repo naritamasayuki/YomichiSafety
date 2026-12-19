@@ -12,8 +12,12 @@ struct RouteCheckView: View {
     @State private var routeService = RouteSafetyService()
     @State private var cameraPosition: MapCameraPosition = .automatic
     @State private var showSavedList = false
+    @State private var showProUpgradeSheet = false
+    @State private var proSheetTriggeredByLimit = false
+    @AppStorage("route_check_total_completed_count") private var totalCompletedCount = 0
 
     let storeKit: StoreKitService
+    var adMob: AdMobService = AdMobService()
 
     var body: some View {
         NavigationStack {
@@ -40,6 +44,12 @@ struct RouteCheckView: View {
                         description: Text(String(localized: "route_empty_description"))
                     )
                 }
+
+                if !storeKit.isProPurchased {
+                    AdBannerView()
+                        .padding(.horizontal)
+                        .padding(.vertical, 6)
+                }
             }
             .navigationTitle(String(localized: "tab_route"))
             .toolbar {
@@ -64,6 +74,17 @@ struct RouteCheckView: View {
                         }
                 }
             }
+            .sheet(isPresented: $showProUpgradeSheet) {
+                ProUpgradeSheet(
+                    storeKit: storeKit,
+                    triggeredByLimitReached: proSheetTriggeredByLimit
+                )
+            }
+            .task {
+                if !storeKit.isProPurchased {
+                    await adMob.loadInterstitialIfNeeded(isPro: false)
+                }
+            }
         }
     }
 
@@ -78,12 +99,28 @@ struct RouteCheckView: View {
             HStack {
                 if !storeKit.isProPurchased {
                     let remaining = routeService.remainingFreeChecks(isPro: false)
-                    Text(String(format: String(localized: "route_free_remaining_format"), remaining))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    if remaining == 0 {
+                        Button {
+                            proSheetTriggeredByLimit = true
+                            showProUpgradeSheet = true
+                        } label: {
+                            Label(String(localized: "route_unlock_unlimited_button"), systemImage: "crown.fill")
+                                .font(.caption.bold())
+                                .foregroundStyle(.orange)
+                        }
+                    } else {
+                        Text(String(format: String(localized: "route_free_remaining_format"), remaining))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
                 }
                 Spacer()
                 Button {
+                    if !routeService.canPerformCheck(isPro: storeKit.isProPurchased) {
+                        proSheetTriggeredByLimit = true
+                        showProUpgradeSheet = true
+                        return
+                    }
                     Task {
                         await routeService.evaluateRoute(
                             originQuery: originQuery,
@@ -92,6 +129,7 @@ struct RouteCheckView: View {
                         )
                         if let result = routeService.result {
                             saveEvaluation(result)
+                            handlePostRouteEvaluation()
                         }
                     }
                 } label: {
@@ -110,6 +148,26 @@ struct RouteCheckView: View {
         }
         .padding()
         .background(Color(.systemGroupedBackground))
+    }
+
+    /// ルート診断完了後に頻度上限付きインタースティシャルおよび無料回数使い切り時のPro訴求を制御
+    private func handlePostRouteEvaluation() {
+        guard !storeKit.isProPurchased else { return }
+        totalCompletedCount += 1
+        let reachedLimit = routeService.remainingFreeChecks(isPro: false) == 0
+
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(0.8))
+            adMob.presentRouteInterstitialIfEligible(
+                isPro: storeKit.isProPurchased,
+                completedCount: totalCompletedCount
+            ) {
+                if reachedLimit, !storeKit.isProPurchased {
+                    proSheetTriggeredByLimit = true
+                    showProUpgradeSheet = true
+                }
+            }
+        }
     }
 
     private func resultSummaryCard(_ result: RouteSafetyResult) -> some View {
