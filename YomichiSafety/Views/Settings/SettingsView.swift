@@ -1,13 +1,15 @@
 import SwiftUI
 import SwiftData
+import StoreKit
 
-/// 設定画面（緊急連絡先・買い切り課金・iCloudバックアップ・防犯グッズPR・免責事項）
+/// 設定画面（緊急連絡先・買い切り課金・iCloudバックアップ・防犯グッズPR・アプリ共有・免責事項）
 struct SettingsView: View {
     @AppStorage("emergency_contact_phone") private var emergencyPhone = ""
     @AppStorage("emergency_contact_name") private var emergencyName = ""
     @AppStorage(CloudBackupService.backupEnabledKey) private var isICloudBackupEnabled = true
     @Query(sort: \EvidenceLog.createdAt, order: .reverse) private var evidenceLogs: [EvidenceLog]
     @Environment(\.openURL) private var openURL
+    @Environment(\.requestReview) private var requestReview
 
     @State private var cloudBackup = CloudBackupService()
     let storeKit: StoreKitService
@@ -134,6 +136,26 @@ struct SettingsView: View {
                     Text(String(localized: "settings_pr_disclaimer"))
                 }
 
+                // 大切な人に教える・レビューで応援
+                Section {
+                    if let appStoreURL = URL(string: "https://apps.apple.com/app/id6840279783") {
+                        ShareLink(
+                            item: appStoreURL,
+                            message: Text(String(localized: "settings_share_app_message"))
+                        ) {
+                            Label(String(localized: "settings_share_app_title"), systemImage: "person.2.fill")
+                        }
+                    }
+
+                    Button {
+                        requestReview()
+                    } label: {
+                        Label(String(localized: "settings_rate_app_title"), systemImage: "star.bubble.fill")
+                    }
+                } header: {
+                    Text(String(localized: "settings_section_share"))
+                }
+
                 // 免責事項・プライバシー
                 Section {
                     Text(String(localized: "settings_disclaimer_body"))
@@ -141,6 +163,14 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 } header: {
                     Text(String(localized: "settings_section_disclaimer"))
+                }
+
+                if !storeKit.isProPurchased {
+                    Section {
+                        AdBannerView()
+                            .listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
+                            .listRowBackground(Color.clear)
+                    }
                 }
             }
             .navigationTitle(String(localized: "tab_settings"))

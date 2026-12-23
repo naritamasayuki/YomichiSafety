@@ -65,6 +65,22 @@ final class StoreAndModelTests: XCTestCase {
     func testAdMobTestUnitIDFormat() {
         XCTAssertTrue(AdMobService.testBannerAdUnitID.hasPrefix("ca-app-pub-"))
         XCTAssertFalse(AdMobService.activeBannerAdUnitID.isEmpty)
+        XCTAssertTrue(AdMobService.testInterstitialAdUnitID.hasPrefix("ca-app-pub-"))
+        XCTAssertFalse(AdMobService.activeInterstitialAdUnitID.isEmpty)
+    }
+
+    func testAdMobInterstitialFrequencyCap() {
+        // 0回目、1回目、2回目は表示しない
+        XCTAssertFalse(AdMobService.shouldShowRouteInterstitial(isPro: false, completedCount: 0))
+        XCTAssertFalse(AdMobService.shouldShowRouteInterstitial(isPro: false, completedCount: 1))
+        XCTAssertFalse(AdMobService.shouldShowRouteInterstitial(isPro: false, completedCount: 2))
+        // 3回に1回表示（3, 6, ...）
+        XCTAssertTrue(AdMobService.shouldShowRouteInterstitial(isPro: false, completedCount: 3))
+        XCTAssertFalse(AdMobService.shouldShowRouteInterstitial(isPro: false, completedCount: 4))
+        XCTAssertTrue(AdMobService.shouldShowRouteInterstitial(isPro: false, completedCount: 6))
+        // Pro購入済みユーザーには絶対表示しない
+        XCTAssertFalse(AdMobService.shouldShowRouteInterstitial(isPro: true, completedCount: 3))
+        XCTAssertFalse(AdMobService.shouldShowRouteInterstitial(isPro: true, completedCount: 6))
     }
 
     @MainActor
